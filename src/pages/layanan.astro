@@ -1,0 +1,478 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const layanan = [
+  {
+    nama: 'Hukum Korporasi',
+    deskripsi:
+      'Pendampingan hukum komprehensif untuk struktur perusahaan, merger & akuisisi, kepatuhan regulasi, dan tata kelola bisnis.',
+    icon: 'business_center',
+    besar: true,
+    detail: [
+      'Pendirian & Restrukturisasi Perusahaan (PT, CV, Firma)',
+      'Merger, Akuisisi & Konsolidasi',
+      'Due Diligence Hukum',
+      'Penyusunan Anggaran Dasar & Perjanjian Pemegang Saham',
+      'Kepatuhan Regulasi & Perizinan Usaha',
+      'Good Corporate Governance (GCG)',
+      'Pendampingan RUPS & Keputusan Korporasi',
+    ],
+  },
+  {
+    nama: 'Hukum Perdata',
+    deskripsi:
+      'Menangani sengketa kontrak, urusan waris, perjanjian bisnis, dan perlindungan hak-hak sipil perorangan maupun badan hukum.',
+    icon: 'description',
+    detail: [
+      'Sengketa Kontrak & Wanprestasi',
+      'Penyusunan & Review Perjanjian Bisnis',
+      'Gugatan Perbuatan Melawan Hukum (PMH)',
+      'Hukum Waris & Pembagian Harta Warisan',
+      'Somasi & Mediasi Pra-Litigasi',
+      'Eksekusi Putusan Pengadilan',
+    ],
+  },
+  {
+    nama: 'Pidana dan Litigasi',
+    deskripsi:
+      'Advokasi gigih dan strategi penyelesaian sengketa hukum pidana serta perdata untuk memastikan keadilan di ruang sidang.',
+    icon: 'gavel',
+    detail: [
+      'Pendampingan Tersangka / Terdakwa',
+      'Pembelaan di Pengadilan Negeri, Tinggi & Kasasi',
+      'Tindak Pidana Korupsi & Pencucian Uang',
+      'Tindak Pidana Penipuan & Penggelapan',
+      'Peninjauan Kembali (PK)',
+      'Pra-Peradilan & Bantuan Hukum',
+    ],
+  },
+  {
+    nama: 'Hukum Keluarga',
+    deskripsi: 'Pendampingan perceraian, pembagian harta bersama, hak asuh anak, dan waris.',
+    icon: 'family_restroom',
+    detail: [
+      'Gugatan & Permohonan Cerai',
+      'Pembagian Harta Gono-Gini',
+      'Hak Asuh Anak (Hadhanah)',
+      'Penetapan Wali & Perwalian',
+      'Perjanjian Pra-Nikah',
+      'Pengangkatan Anak (Adopsi)',
+    ],
+  },
+  {
+    nama: 'Hukum Ketenagakerjaan',
+    deskripsi: 'Penyelesaian perselisihan hubungan industrial, PHK, dan penyusunan perjanjian kerja.',
+    icon: 'work',
+    detail: [
+      'Penyelesaian Perselisihan Hubungan Industrial (PHI)',
+      'Pendampingan PHK & Pesangon',
+      'Penyusunan Perjanjian Kerja & Kontrak',
+      'Peraturan Perusahaan & PKB',
+      'Klaim BPJS Ketenagakerjaan',
+      'Audit Kepatuhan Ketenagakerjaan',
+    ],
+  },
+  {
+    nama: 'Hukum Pertanahan',
+    deskripsi: 'Sengketa tanah, jual-beli properti, dan pengurusan sertifikat.',
+    icon: 'landscape',
+    detail: [
+      'Sengketa Kepemilikan & Batas Tanah',
+      'Jual Beli & Peralihan Hak Atas Tanah',
+      'Pengurusan Sertifikat (SHM, SHGB, HGU)',
+      'Pendaftaran & Balik Nama Sertifikat',
+      'Pembebasan Lahan & Ganti Rugi',
+      'Sengketa Waris Tanah & Tanah Adat',
+    ],
+  },
+];
+---
+
+<Layout title="Layanan" description="Bidang hukum yang ditangani Amanah Legal Partners.">
+  <!-- Hero -->
+  <section class="relative h-[350px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1600&auto=format&fit=crop"
+        alt="Meja kerja hukum"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-ink/75"></div>
+    </div>
+    <div class="relative z-20 w-full max-w-6xl mx-auto px-6 text-paper">
+      <div class="max-w-2xl">
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">Layanan Hukum Kami</h1>
+        <p class="text-paper/80 italic text-lg">
+          "Hukum yang Berkeadilan, Pelayanan yang Amanah."
+        </p>
+        <div class="mt-8 w-24 h-1 bg-brass"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Layanan -->
+  <section class="py-20 px-6 max-w-6xl mx-auto">
+    <div class="mb-12">
+      <span class="text-brass font-mono text-xs tracking-widest uppercase">Bidang Keahlian</span>
+      <h2 class="font-display text-3xl font-bold text-ink mt-2">Bidang Praktik Utama</h2>
+    </div>
+    <div class="grid md:grid-cols-12 gap-6">
+      {
+        layanan.map((item) => (
+          <div
+            class:list={[
+              'group relative overflow-hidden p-10 flex flex-col justify-between transition-all duration-500 rounded-lg bg-white border border-line hover:border-brass/50 cursor-pointer',
+              item.besar ? 'md:col-span-8' : 'md:col-span-4',
+            ]}
+            data-layanan-card
+            data-active="false"
+            data-nama={item.nama}
+            data-detail={JSON.stringify(item.detail)}
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+          >
+            <div class="flex justify-between items-start mb-12">
+              <span class="material-symbols-outlined text-4xl text-ink" data-layanan-icon>
+                {item.icon}
+              </span>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold mb-4 text-ink" data-layanan-title>
+                {item.nama}
+              </h3>
+              <p class="text-sm mb-8 text-slate" data-layanan-description>
+                {item.deskripsi}
+              </p>
+              <button
+                class="layanan-detail-btn flex items-center gap-2 text-brass font-mono text-xs uppercase tracking-wide group-hover:gap-4 transition-all"
+                data-btn-detail
+              >
+                Selengkapnya <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Modal Detail Layanan -->
+  <div id="layananModal" class="layanan-modal-overlay" aria-hidden="true">
+    <div class="layanan-modal" role="dialog" aria-modal="true">
+      <button class="layanan-modal-close" id="modalClose" aria-label="Tutup">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+
+      <div class="layanan-modal-header">
+        <span class="material-symbols-outlined layanan-modal-icon" id="modalIcon"></span>
+        <h3 class="font-display text-2xl md:text-3xl font-bold" id="modalTitle"></h3>
+        <p class="text-sm mt-2 opacity-70" id="modalDesc"></p>
+      </div>
+
+      <div class="layanan-modal-body">
+        <p class="font-mono text-xs tracking-widest uppercase text-brass mb-4">Cakupan Layanan</p>
+        <ul id="modalDetailList" class="layanan-detail-list"></ul>
+      </div>
+
+      <div class="layanan-modal-footer">
+        <a href="/kontak" class="layanan-cta-btn layanan-cta-website">
+          <span class="material-symbols-outlined text-lg">language</span>
+          Konsultasi via Website
+        </a>
+        <a
+          href="https://wa.me/6281563808692?text=Halo%20Amanah%20Legal%20Partners%2C%20saya%20ingin%20mengajukan%20konsultasi%20hukum.%20Boleh%20dibantu%20info%20jadwal%20dan%20prosedurnya%3F%20Terima%20kasih."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="layanan-cta-btn layanan-cta-whatsapp"
+          id="modalWaBtn"
+        >
+          <svg class="layanan-wa-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Konsultasi via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll<HTMLElement>('[data-layanan-card]');
+    const modal = document.getElementById('layananModal')!;
+    const modalClose = document.getElementById('modalClose')!;
+    const modalTitle = document.getElementById('modalTitle')!;
+    const modalDesc = document.getElementById('modalDesc')!;
+    const modalDetailList = document.getElementById('modalDetailList')!;
+    const modalWaBtn = document.getElementById('modalWaBtn') as HTMLAnchorElement;
+    const modalIcon = document.getElementById('modalIcon')!;
+
+    // Card selection (single active)
+    const setActiveCard = (card: HTMLElement) => {
+      cards.forEach((c) => {
+        c.dataset.active = 'false';
+        c.setAttribute('aria-pressed', 'false');
+      });
+      card.dataset.active = 'true';
+      card.setAttribute('aria-pressed', 'true');
+    };
+
+    // Open modal
+    const openModal = (card: HTMLElement) => {
+      const nama = card.dataset.nama || '';
+      const desc = card.querySelector('[data-layanan-description]')?.textContent?.trim() || '';
+      const icon = card.querySelector('[data-layanan-icon]')?.textContent?.trim() || '';
+      const detail: string[] = JSON.parse(card.dataset.detail || '[]');
+
+      modalIcon.textContent = icon;
+      modalTitle.textContent = nama;
+      modalDesc.textContent = desc;
+
+      // Build detail list
+      modalDetailList.innerHTML = '';
+      detail.forEach((item) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="material-symbols-outlined text-brass text-base">check_circle</span><span>${item}</span>`;
+        modalDetailList.appendChild(li);
+      });
+
+      // Update WhatsApp link with service name
+      const waText = encodeURIComponent(`Halo Amanah Legal Partners, saya ingin mengajukan konsultasi hukum mengenai layanan ${nama}. Boleh dibantu info jadwal dan prosedurnya? Terima kasih.`);
+      modalWaBtn.href = `https://wa.me/6281563808692?text=${waText}`;
+
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    // Close modal
+    const closeModal = () => {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    cards.forEach((card) => {
+      // Card click for active state
+      card.addEventListener('click', () => setActiveCard(card));
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          setActiveCard(card);
+        }
+      });
+
+      // "Selengkapnya" button opens modal
+      const detailBtn = card.querySelector('[data-btn-detail]');
+      if (detailBtn) {
+        detailBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setActiveCard(card);
+          openModal(card);
+        });
+      }
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+  <style>
+    /* Card active styles */
+    [data-layanan-card][data-active='true'] {
+      background-color: #0a192f;
+      border-color: #0a192f;
+    }
+    [data-layanan-card][data-active='true'] [data-layanan-icon] {
+      color: #c5a059;
+    }
+    [data-layanan-card][data-active='true'] [data-layanan-title] {
+      color: #f7f9fb;
+    }
+    [data-layanan-card][data-active='true'] [data-layanan-description] {
+      color: rgb(247 249 251 / 0.7);
+    }
+    [data-layanan-card][data-active='true'] [data-btn-detail] {
+      color: #c5a059;
+    }
+
+    /* Modal overlay */
+    .layanan-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 25, 47, 0.7);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .layanan-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Modal box */
+    .layanan-modal {
+      position: relative;
+      background: #fff;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      transform: translateY(30px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .layanan-modal-overlay.active .layanan-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Close button */
+    .layanan-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      z-index: 10;
+    }
+    .layanan-modal-close:hover {
+      background: #e0e0e0;
+      transform: rotate(90deg);
+    }
+
+    /* Modal header */
+    .layanan-modal-header {
+      background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+      padding: 40px 32px 32px;
+      border-radius: 16px 16px 0 0;
+      color: #f7f9fb;
+    }
+    .layanan-modal-icon {
+      font-size: 2.5rem;
+      color: #c5a059;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* Modal body */
+    .layanan-modal-body {
+      padding: 28px 32px;
+    }
+
+    /* Detail list */
+    .layanan-detail-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .layanan-detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #f8f9fb;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      border-left: 3px solid #c5a059;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .layanan-detail-list li:hover {
+      background: #f0f1f5;
+      transform: translateX(4px);
+    }
+
+    /* Modal footer */
+    .layanan-modal-footer {
+      padding: 0 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 480px) {
+      .layanan-modal-footer {
+        flex-direction: row;
+      }
+    }
+
+    /* CTA buttons */
+    .layanan-cta-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .layanan-cta-website {
+      background: #0a192f;
+      color: #f7f9fb;
+    }
+    .layanan-cta-website:hover {
+      background: #c5a059;
+      color: #0a192f;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(197, 160, 89, 0.3);
+    }
+
+    .layanan-cta-whatsapp {
+      background: #25d366;
+      color: #fff;
+    }
+    .layanan-cta-whatsapp:hover {
+      background: #1fb855;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .layanan-wa-icon {
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+
+  <!-- CTA -->
+  <section class="px-6 max-w-6xl mx-auto pb-20">
+    <div class="relative overflow-hidden bg-ink rounded-2xl px-8 md:px-16 py-16 text-center shadow-[0_8px_40px_rgba(10,25,47,0.25)]">
+      <div class="absolute top-0 left-0 w-full h-1 bg-brass"></div>
+      <span class="inline-block font-mono text-xs tracking-widest uppercase text-brass mb-4">Butuh Bantuan?</span>
+      <p class="font-display text-2xl md:text-3xl font-bold text-paper max-w-2xl mx-auto leading-snug mb-8">
+        Tidak menemukan bidang yang sesuai? Konsultasikan langsung dengan kami.
+      </p>
+      <a
+        href="/kontak"
+        class="inline-block bg-brass text-ink px-8 py-3.5 font-bold rounded-lg hover:bg-paper hover:text-ink transition-all"
+      >
+        Ajukan Konsultasi
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,131 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+
+const { data: artikel } = await Astro.locals.supabase
+  .from('articles')
+  .select('*')
+  .order('created_at', { ascending: false });
+---
+
+<AdminLayout title="Kelola Artikel">
+  <p class="font-mono text-xs tracking-widest text-brass uppercase mb-2">Kelola Artikel</p>
+  <h1 class="font-display text-3xl font-medium mb-8">Artikel</h1>
+
+  <form id="form-tambah" class="border border-line p-6 grid gap-4 mb-10">
+    <p class="font-medium text-sm">Tulis Artikel Baru</p>
+    <input name="judul" placeholder="Judul artikel *" required class="border border-line px-3 py-2 text-sm" />
+    <input name="ringkasan" placeholder="Ringkasan singkat" class="border border-line px-3 py-2 text-sm" />
+    <textarea
+      name="konten"
+      placeholder="Isi artikel *"
+      required
+      rows="8"
+      class="border border-line px-3 py-2 text-sm"
+    ></textarea>
+    <div class="flex items-center gap-4">
+      <label class="text-sm flex items-center gap-2">
+        <input type="checkbox" name="publish_langsung" />
+        Publish langsung (kalau tidak dicentang, tersimpan sebagai draft)
+      </label>
+    </div>
+    <div class="flex items-center gap-4">
+      <button type="submit" class="bg-ink text-paper px-5 py-2 text-sm font-medium hover:bg-oxblood transition-colors">
+        Simpan
+      </button>
+      <p id="status-tambah" class="text-sm" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <div class="border border-line divide-y divide-line">
+    {
+      (!artikel || artikel.length === 0) && (
+        <p class="p-6 text-sm text-slate italic">Belum ada artikel.</p>
+      )
+    }
+    {
+      artikel?.map((a) => (
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-medium">{a.judul}</p>
+            <span
+              class:list={[
+                'inline-block text-xs px-2 py-0.5 mt-1 rounded',
+                a.status === 'published' ? 'bg-green-100 text-green-800' : 'bg-slate/10 text-slate',
+              ]}
+            >
+              {a.status === 'published' ? 'Published' : 'Draft'}
+            </span>
+          </div>
+          <div class="flex items-center gap-3 text-sm">
+            <button
+              class="btn-toggle hover:underline"
+              data-id={a.id}
+              data-status={a.status === 'published' ? 'draft' : 'published'}
+            >
+              {a.status === 'published' ? 'Jadikan Draft' : 'Publish'}
+            </button>
+            <button class="btn-hapus text-oxblood hover:underline" data-id={a.id}>
+              Hapus
+            </button>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <script>
+    const formTambah = document.getElementById('form-tambah') as HTMLFormElement;
+    const statusTambah = document.getElementById('status-tambah') as HTMLParagraphElement;
+
+    formTambah?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(formTambah);
+      const payload = {
+        judul: formData.get('judul'),
+        ringkasan: formData.get('ringkasan'),
+        konten: formData.get('konten'),
+        status: formData.get('publish_langsung') ? 'published' : 'draft',
+      };
+      statusTambah.textContent = 'Menyimpan...';
+      try {
+        const res = await fetch('/api/admin/artikel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        window.location.reload();
+      } catch (err) {
+        statusTambah.textContent = err instanceof Error ? err.message : 'Gagal menyimpan.';
+        statusTambah.className = 'text-sm text-oxblood';
+      }
+    });
+
+    document.querySelectorAll('.btn-toggle').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const el = btn as HTMLElement;
+        const res = await fetch('/api/admin/artikel', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: el.dataset.id, status: el.dataset.status }),
+        });
+        if (res.ok) window.location.reload();
+      });
+    });
+
+    document.querySelectorAll('.btn-hapus').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Hapus artikel ini?')) return;
+        const id = (btn as HTMLElement).dataset.id;
+        const res = await fetch('/api/admin/artikel', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id }),
+        });
+        if (res.ok) window.location.reload();
+      });
+    });
+  </script>
+</AdminLayout>

@@ -1,0 +1,165 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Amanah Legal Partners — Hukum yang Berkeadilan, Pelayanan yang Amanah.',
+} = Astro.props;
+
+const nav = [
+  { href: '/', label: 'Beranda' },
+  { href: '/tentang', label: 'Tentang Kami' },
+  { href: '/layanan', label: 'Layanan' },
+  { href: '/tim', label: 'Tim' },
+  { href: '/artikel', label: 'Artikel' },
+  { href: '/kontak', label: 'Kontak' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title} — Amanah Legal Partners</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-paper text-ink font-body antialiased">
+    <a
+      href="#konten"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2"
+    >
+      Langsung ke konten
+    </a>
+
+    <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-line">
+      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+        <a href="/" class="flex items-center gap-3 group">
+          <img
+            src="/logo-amanah-legal.png"
+            alt="Amanah Legal"
+            class="h-14 w-auto object-contain"
+          />
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'font-mono text-xs tracking-wide uppercase transition-colors',
+                  currentPath === item.href
+                    ? 'text-brass font-semibold border-b-2 border-brass pb-1'
+                    : 'text-ink hover:text-brass',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+        <a
+          href="/kontak"
+          class="hidden md:inline-block bg-brass text-ink text-sm font-bold px-6 py-2.5 rounded-lg hover:opacity-90 active:scale-95 transition-all"
+        >
+          Konsultasi
+        </a>
+        <details class="md:hidden relative">
+          <summary class="list-none cursor-pointer p-2 -mr-2">
+            <span class="sr-only">Buka menu</span>
+            <span class="material-symbols-outlined">menu</span>
+          </summary>
+          <div class="absolute right-0 top-10 bg-paper border border-line shadow-lg w-56 py-2 z-50 rounded-lg">
+            {
+              nav.map((item) => (
+                <a href={item.href} class="block px-4 py-2.5 text-sm hover:bg-line/40">
+                  {item.label}
+                </a>
+              ))
+            }
+            <a href="/kontak" class="block px-4 py-2.5 text-sm font-bold text-brass">
+              Konsultasi &rarr;
+            </a>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main id="konten">
+      <slot />
+    </main>
+
+    <footer class="bg-ink text-paper">
+      <div class="max-w-6xl mx-auto px-6 py-16 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-3 mb-6">
+            <img
+              src="/logo-amanah-legal-footer.png"
+              alt="Amanah Legal"
+              class="h-20 w-auto object-contain"
+            />
+          </div>
+          <p class="text-paper/60 text-sm leading-relaxed">
+            Firma hukum yang menggabungkan integritas tradisi dengan efisiensi modern untuk
+            keadilan yang merata di Indonesia.
+          </p>
+        </div>
+        <div>
+          <p class="font-mono text-xs tracking-widest text-brass uppercase font-bold mb-6">
+            Navigasi
+          </p>
+          <div class="flex flex-col gap-4 text-sm">
+            {
+              nav.map((item) => (
+                <a href={item.href} class="text-paper/60 hover:text-paper transition-colors">
+                  {item.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+        <div>
+          <p class="font-mono text-xs tracking-widest text-brass uppercase font-bold mb-6">
+            Kontak
+          </p>
+          <p class="text-paper/60 text-sm mb-2">info@amanahlegal.id</p>
+          <p class="text-paper/60 text-sm">+62 815-6380-8692</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs tracking-widest text-brass uppercase font-bold mb-6">
+            Kantor
+          </p>
+          <p class="text-paper/60 text-sm leading-relaxed">
+            Jl. AH. Nasution No.105, Cipadung Wetan,<br />
+            Kec. Cibiru, Kota Bandung,<br />
+            Jawa Barat 40614
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-paper/10">
+        <p class="max-w-6xl mx-auto px-6 py-6 text-xs text-paper/40">
+          &copy; {new Date().getFullYear()} Amanah Legal Partners. Hukum yang Berkeadilan,
+          Pelayanan yang Amanah.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

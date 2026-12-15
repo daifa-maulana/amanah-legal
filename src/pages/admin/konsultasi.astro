@@ -1,0 +1,105 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+
+const { data: pesan } = await Astro.locals.supabase
+  .from('consultations')
+  .select('*')
+  .order('created_at', { ascending: false });
+
+const labelStatus: Record<string, string> = {
+  baru: 'Baru',
+  diproses: 'Diproses',
+  selesai: 'Selesai',
+};
+---
+
+<AdminLayout title="Pesan Konsultasi">
+  <p class="font-mono text-xs tracking-widest text-brass uppercase mb-2">Pesan Masuk</p>
+  <h1 class="font-display text-3xl font-medium mb-8">Pesan Konsultasi</h1>
+
+  <div class="border border-line divide-y divide-line">
+    {
+      (!pesan || pesan.length === 0) && (
+        <p class="p-6 text-sm text-slate italic">Belum ada pesan masuk.</p>
+      )
+    }
+    {
+      pesan?.map((p) => (
+        <div class="p-5" data-message-row={p.id}>
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div>
+              <p class="font-medium">{p.nama}</p>
+              <p class="text-sm text-ink-light">{p.email} {p.telepon && `· ${p.telepon}`}</p>
+              {p.topik && <p class="text-xs text-slate mt-1">Topik: {p.topik}</p>}
+            </div>
+            <div class="flex items-center gap-2">
+              <select
+                class="select-status border border-line text-sm px-2 py-1.5"
+                data-id={p.id}
+              >
+                {Object.entries(labelStatus).map(([value, label]) => (
+                  <option value={value} selected={p.status === value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                class="btn-delete text-slate hover:text-oxblood transition-colors flex items-center"
+                title="Hapus Pesan"
+                data-id={p.id}
+              >
+                <span class="material-symbols-outlined text-[16px] leading-none">delete</span>
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-ink-light mt-3 leading-relaxed">{p.pesan}</p>
+          <p class="font-mono text-xs text-slate mt-3">
+            {new Date(p.created_at).toLocaleString('id-ID')}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+
+  <script>
+    document.querySelectorAll('.select-status').forEach((el) => {
+      el.addEventListener('change', async (e) => {
+        const target = e.target as HTMLSelectElement;
+        await fetch('/api/admin/konsultasi', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ id: target.dataset.id, status: target.value })
+        });
+      });
+    });
+
+    document.querySelectorAll('.btn-delete').forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        if (!confirm('Apakah Anda yakin ingin menghapus pesan ini?')) return;
+        
+        const target = e.currentTarget as HTMLButtonElement;
+        target.disabled = true;
+        
+        try {
+          const res = await fetch('/api/admin/konsultasi', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ id: target.dataset.id }),
+          });
+          
+          const data = await res.json().catch(() => null);
+          if (!res.ok) throw new Error(data?.error || 'Gagal menghapus pesan.');
+
+          target.closest('[data-message-row]')?.remove();
+        } catch (err) {
+          alert(err instanceof Error ? err.message : 'Terjadi kesalahan sistem.');
+          target.disabled = false;
+        }
+      });
+    });
+  </script>
+</AdminLayout>

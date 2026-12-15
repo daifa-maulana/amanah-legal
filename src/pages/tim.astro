@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const { data: tim } = await Astro.locals.supabase
+  .from('team_members')
+  .select('id, nama, jabatan, spesialisasi, pendidikan, no_izin_advokat, foto_url')
+  .order('urutan', { ascending: true });
+---
+
+<Layout title="Tim Kami" description="Kenali para advokat Amanah Legal Partners.">
+  <!-- Hero -->
+  <section class="relative min-h-[350px] flex items-center overflow-hidden border-b border-line">
+    <img
+      src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1600&auto=format&fit=crop"
+      alt="Kolaborasi tim profesional"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0a1b2c] via-[#0a2a38]/80 to-[#0a3b44]/60"></div>
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 text-white">
+      <div class="max-w-2xl">
+        <span class="inline-block text-brass font-mono text-xs uppercase tracking-[0.2em] mb-4 border-l-2 border-brass pl-4">
+          Keahlian &amp; Integritas
+        </span>
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-6">Mengenal Tim Kami</h1>
+        <p class="text-slate text-lg leading-relaxed">
+          Kemitraan strategis dengan integritas tinggi untuk solusi hukum Anda.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid Tim -->
+  <section class="py-20 px-6 max-w-6xl mx-auto">
+    {
+      (!tim || tim.length === 0) && (
+        <p class="text-slate italic border border-line p-8 rounded-lg text-center">
+          Profil tim akan segera ditambahkan.
+        </p>
+      )
+    }
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        tim?.map((anggota) => (
+          <div class="group relative overflow-hidden bg-white border border-line p-4 rounded-xl transition-all hover:shadow-xl hover:-translate-y-1">
+            <div class="relative aspect-[4/5] mb-6 overflow-hidden rounded-lg bg-paper">
+              {anggota.foto_url ? (
+                <img
+                  src={anggota.foto_url}
+                  alt={anggota.nama}
+                  class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                />
+              ) : (
+                <div class="w-full h-full flex items-center justify-center text-slate/30">
+                  <span class="material-symbols-outlined text-6xl">person</span>
+                </div>
+              )}
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">{anggota.nama}</h3>
+              <p class="font-mono text-xs text-brass uppercase tracking-wide mb-4">
+                {anggota.jabatan}
+              </p>
+              {anggota.spesialisasi && (
+                <p class="text-slate text-sm mb-4">{anggota.spesialisasi}</p>
+              )}
+              <div class="space-y-3 border-t border-line pt-4">
+                {anggota.pendidikan && (
+                  <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-brass text-[18px]">school</span>
+                    <div>
+                      <p class="font-mono text-[10px] text-slate/60 uppercase">Pendidikan</p>
+                      <p class="text-sm text-ink">{anggota.pendidikan}</p>
+                    </div>
+                  </div>
+                )}
+                {anggota.no_izin_advokat && (
+                  <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-brass text-[18px]">verified</span>
+                    <div>
+                      <p class="font-mono text-[10px] text-slate/60 uppercase">
+                        Izin Praktik (PERADI)
+                      </p>
+                      <p class="text-sm text-ink">{anggota.no_izin_advokat}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+
+      <!-- CTA Card -->
+      <div class="relative bg-ink flex flex-col justify-center items-center text-center p-8 rounded-xl border border-brass/30">
+        <div class="mb-6 w-16 h-16 bg-brass/20 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-brass text-[32px]">groups</span>
+        </div>
+        <h3 class="font-display text-lg font-bold text-paper mb-4">Ingin bergabung dengan kami?</h3>
+        <p class="text-paper/70 text-sm mb-8">
+          Kami selalu mencari talenta hukum terbaik yang memiliki integritas dan visi yang sama.
+        </p>
+        <a
+          href="/kontak"
+          class="w-full bg-brass text-ink py-3 rounded-lg font-mono text-xs uppercase tracking-wide hover:opacity-90 transition-all inline-block"
+        >
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

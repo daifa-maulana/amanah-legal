@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Tentang Kami" description="Profil dan nilai-nilai Amanah Legal Partners.">
+  <!-- Hero -->
+  <section class="relative min-h-[400px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1600&auto=format&fit=crop"
+        alt="Ruang kerja profesional"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-ink/70"></div>
+    </div>
+    <div class="relative z-20 w-full max-w-6xl mx-auto px-6 text-paper">
+      <div class="max-w-2xl">
+        <span class="inline-block text-brass font-mono text-xs tracking-widest mb-4 border-l-2 border-brass pl-4 uppercase">
+          Profil Firma
+        </span>
+        <h1 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">
+          Integritas dalam Keadilan, Kepercayaan yang Amanah.
+        </h1>
+        <p class="text-lg text-paper/80 leading-relaxed">
+          Kami hadir sebagai mitra hukum yang berpegang teguh pada etika dan profesionalisme
+          untuk memberikan solusi hukum terbaik di Indonesia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visi & Misi -->
+  <section class="max-w-6xl mx-auto px-6 py-20">
+    <div class="grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7">
+        <div class="bg-paper p-10 md:p-14 rounded-lg shadow-sm border border-line">
+          <h2 class="font-display text-2xl font-bold text-ink mb-10">Visi &amp; Misi</h2>
+          <div class="space-y-10">
+            <div class="flex flex-col md:flex-row gap-6">
+              <div class="w-12 h-12 shrink-0 rounded bg-ink flex items-center justify-center text-brass">
+                <span class="material-symbols-outlined text-3xl">visibility</span>
+              </div>
+              <div>
+                <h4 class="font-display text-lg font-bold text-ink mb-3">Visi Kami</h4>
+                <p class="text-slate leading-relaxed">
+                  Menjadi firma hukum terdepan di Indonesia yang dikenal melalui praktik hukum
+                  yang etis, inovatif, dan berstandar internasional.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col md:flex-row gap-6">
+              <div class="w-12 h-12 shrink-0 rounded bg-ink flex items-center justify-center text-brass">
+                <span class="material-symbols-outlined text-3xl">rocket_launch</span>
+              </div>
+              <div>
+                <h4 class="font-display text-lg font-bold text-ink mb-3">Misi Kami</h4>
+                <ul class="text-slate space-y-4">
+                  <li class="flex gap-4">
+                    <span class="text-brass font-bold">01</span>
+                    Memberikan konsultasi hukum berkualitas tinggi dan dapat diandalkan bagi
+                    seluruh klien.
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="text-brass font-bold">02</span>
+                    Membela hak hukum klien dengan standar etika profesional yang sangat ketat.
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="text-brass font-bold">03</span>
+                    Berkontribusi aktif dalam pengembangan hukum yang berkeadilan di masyarakat.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-5 h-full min-h-[400px]">
+        <img
+          src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1200&auto=format&fit=crop"
+          alt="Gedung perkantoran"
+          class="w-full h-full object-cover rounded-lg shadow-lg grayscale hover:grayscale-0 transition-all duration-700"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Nilai -->
+  <section class="max-w-6xl mx-auto px-6 pb-20 grid sm:grid-cols-3 gap-8">
+    <div>
+      <p class="font-display text-2xl font-bold text-brass mb-2">Integritas</p>
+      <p class="text-slate text-sm leading-relaxed">
+        Nasihat hukum yang jujur, tanpa menjanjikan hal yang tidak pasti.
+      </p>
+    </div>
+    <div>
+      <p class="font-display text-2xl font-bold text-brass mb-2">Profesionalisme</p>
+      <p class="text-slate text-sm leading-relaxed">
+        Ditangani advokat berizin resmi dengan proses kerja yang terstruktur.
+      </p>
+    </div>
+    <div>
+      <p class="font-display text-2xl font-bold text-brass mb-2">Keadilan</p>
+      <p class="text-slate text-sm leading-relaxed">
+        Berpihak pada kebenaran dan hak klien, bukan sekadar memenangkan perkara.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="px-6 max-w-6xl mx-auto pb-20">
+    <div class="bg-ink rounded-xl p-12 md:p-20 text-center text-paper relative overflow-hidden shadow-2xl">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-brass/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+      <div class="relative z-10">
+        <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">Siap Untuk Konsultasi Pertama?</h2>
+        <p class="text-paper/70 max-w-2xl mx-auto mb-10">
+          Langkah awal menuju solusi hukum yang tepat dimulai dengan diskusi terbuka. Tim ahli
+          kami siap memberikan arahan strategis untuk Anda.
+        </p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+          <a
+            href="/kontak"
+            class="bg-brass text-ink px-10 py-4 font-bold rounded-lg hover:opacity-90 transition-all inline-flex items-center justify-center gap-2 shadow-lg"
+          >
+            Hubungi Kami Sekarang <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+          <a
+            href="/tim"
+            class="border border-paper/30 text-paper px-10 py-4 font-bold rounded-lg hover:bg-paper hover:text-ink transition-all"
+          >
+            Lihat Tim Kami
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,93 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+
+const { data: tim } = await Astro.locals.supabase
+  .from('team_members')
+  .select('*')
+  .order('urutan', { ascending: true });
+---
+
+<AdminLayout title="Kelola Tim">
+  <p class="font-mono text-xs tracking-widest text-brass uppercase mb-2">Kelola Tim</p>
+  <h1 class="font-display text-3xl font-medium mb-8">Anggota Tim</h1>
+
+  <form id="form-tambah" class="border border-line p-6 grid gap-4 mb-10">
+    <p class="font-medium text-sm">Tambah Anggota Baru</p>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <input name="nama" placeholder="Nama lengkap *" required class="border border-line px-3 py-2 text-sm" />
+      <input name="jabatan" placeholder="Jabatan *" required class="border border-line px-3 py-2 text-sm" />
+      <input name="spesialisasi" placeholder="Spesialisasi" class="border border-line px-3 py-2 text-sm" />
+      <input name="pendidikan" placeholder="Pendidikan" class="border border-line px-3 py-2 text-sm" />
+      <input name="no_izin_advokat" placeholder="No. Izin Advokat" class="border border-line px-3 py-2 text-sm" />
+      <input name="foto_url" placeholder="URL Foto (opsional)" class="border border-line px-3 py-2 text-sm" />
+    </div>
+    <div class="flex items-center gap-4">
+      <button type="submit" class="bg-ink text-paper px-5 py-2 text-sm font-medium hover:bg-oxblood transition-colors">
+        Tambah
+      </button>
+      <p id="status-tambah" class="text-sm" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <div class="border border-line divide-y divide-line">
+    {
+      (!tim || tim.length === 0) && (
+        <p class="p-6 text-sm text-slate italic">Belum ada anggota tim.</p>
+      )
+    }
+    {
+      tim?.map((anggota) => (
+        <div class="p-4 flex items-center justify-between gap-4" data-id={anggota.id}>
+          <div>
+            <p class="font-medium">{anggota.nama}</p>
+            <p class="text-sm text-ink-light">{anggota.jabatan}</p>
+          </div>
+          <button
+            class="btn-hapus text-sm text-oxblood hover:underline"
+            data-id={anggota.id}
+          >
+            Hapus
+          </button>
+        </div>
+      ))
+    }
+  </div>
+
+  <script>
+    const formTambah = document.getElementById('form-tambah') as HTMLFormElement;
+    const statusTambah = document.getElementById('status-tambah') as HTMLParagraphElement;
+
+    formTambah?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(formTambah).entries());
+      statusTambah.textContent = 'Menyimpan...';
+      try {
+        const res = await fetch('/api/admin/tim', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        window.location.reload();
+      } catch (err) {
+        statusTambah.textContent = err instanceof Error ? err.message : 'Gagal menyimpan.';
+        statusTambah.className = 'text-sm text-oxblood';
+      }
+    });
+
+    document.querySelectorAll('.btn-hapus').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Hapus anggota tim ini?')) return;
+        const id = (btn as HTMLElement).dataset.id;
+        const res = await fetch('/api/admin/tim', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id }),
+        });
+        if (res.ok) window.location.reload();
+      });
+    });
+  </script>
+</AdminLayout>

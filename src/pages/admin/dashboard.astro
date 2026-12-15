@@ -1,0 +1,39 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+
+const { count: jumlahTim } = await Astro.locals.supabase
+  .from('team_members')
+  .select('*', { count: 'exact', head: true });
+
+const { count: jumlahArtikel } = await Astro.locals.supabase
+  .from('articles')
+  .select('*', { count: 'exact', head: true });
+
+const { count: pesanBaru } = await Astro.locals.supabase
+  .from('consultations')
+  .select('*', { count: 'exact', head: true })
+  .eq('status', 'baru');
+
+const stats = [
+  { label: 'Anggota Tim', value: jumlahTim ?? 0, href: '/admin/tim' },
+  { label: 'Artikel', value: jumlahArtikel ?? 0, href: '/admin/artikel' },
+  { label: 'Pesan Baru', value: pesanBaru ?? 0, href: '/admin/konsultasi' },
+];
+---
+
+<AdminLayout title="Dashboard">
+  <p class="font-mono text-xs tracking-widest text-brass uppercase mb-2">Dashboard</p>
+  <h1 class="font-display text-3xl font-medium mb-10">Selamat Datang</h1>
+
+  <div class="grid sm:grid-cols-3 gap-6">
+    {
+      stats.map((s) => (
+        <a href={s.href} class="border border-line p-6 hover:border-oxblood transition-colors block">
+          <p class="text-4xl font-display font-medium">{s.value}</p>
+          <p class="text-sm text-ink-light mt-1">{s.label}</p>
+        </a>
+      ))
+    }
+  </div>
+</AdminLayout>

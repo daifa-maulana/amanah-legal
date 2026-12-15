@@ -1,0 +1,280 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const { data: artikelTerbaru } = await Astro.locals.supabase
+  .from('articles')
+  .select('judul, slug, ringkasan, created_at')
+  .eq('status', 'published')
+  .order('created_at', { ascending: false })
+  .limit(3);
+
+const layanan = [
+  {
+    nama: 'Hukum Korporasi',
+    deskripsi:
+      'Pendampingan hukum komprehensif untuk struktur perusahaan, merger & akuisisi, kepatuhan regulasi, dan tata kelola bisnis.',
+    icon: 'business_center',
+  },
+  {
+    nama: 'Hukum Perdata',
+    deskripsi:
+      'Menangani sengketa kontrak, urusan waris, perjanjian bisnis, dan perlindungan hak-hak sipil.',
+    icon: 'description',
+  },
+  {
+    nama: 'Pidana dan Litigasi',
+    deskripsi:
+      'Advokasi gigih dan strategi penyelesaian sengketa hukum pidana serta perdata di ruang sidang.',
+    icon: 'gavel',
+  },
+];
+
+const alasan = [
+  { icon: 'verified_user', judul: 'Integritas Tinggi', teks: 'Etika tanpa kompromi dalam setiap prosedur hukum dan interaksi klien.' },
+  { icon: 'group_work', judul: 'Kolaborasi Tim', teks: 'Tim kami bekerja sebagai satu kesatuan untuk solusi holistik masalah hukum.' },
+  { icon: 'history_edu', judul: 'Keahlian Mendalam', teks: 'Rekam jejak kasus sukses di berbagai yurisdiksi hukum Indonesia.' },
+  { icon: 'language', judul: 'Visi Global', teks: 'Menggabungkan keahlian lokal dengan perspektif internasional di era modern.' },
+];
+
+const stats = [
+  { angka: '15+', label: 'Tahun Pengalaman' },
+  { angka: '500+', label: 'Kasus Selesai' },
+  { angka: '12', label: 'Advokat Senior' },
+  { angka: '98%', label: 'Tingkat Kepuasan' },
+];
+---
+
+<Layout title="Beranda">
+  <!-- Hero -->
+  <header class="relative min-h-[600px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1600&auto=format&fit=crop"
+        alt="Interior kantor firma hukum"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-ink/75"></div>
+    </div>
+    <div class="relative z-20 w-full max-w-6xl mx-auto px-6 text-paper">
+      <div class="max-w-2xl">
+        <span
+          class="inline-block text-brass font-mono text-xs tracking-widest mb-4 border-l-2 border-brass pl-4 uppercase"
+        >
+          Profil Firma
+        </span>
+        <h1 class="font-display text-4xl md:text-6xl font-bold leading-[1.1] mb-6">
+          Hukum Berkeadilan, Pelayanan Amanah.
+        </h1>
+        <p class="text-lg text-paper/80 leading-relaxed mb-10 max-w-xl">
+          Amanah Legal Partners menyediakan solusi hukum strategis dan berprinsip di Indonesia
+          dengan integritas tinggi.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="/kontak"
+            class="bg-brass text-ink px-8 py-3.5 font-bold text-center rounded-lg hover:opacity-90 transition-all shadow-lg"
+          >
+            Konsultasi Gratis
+          </a>
+          <a
+            href="/layanan"
+            class="border border-paper text-paper px-8 py-3.5 font-bold text-center rounded-lg hover:bg-paper hover:text-ink transition-all"
+          >
+            Layanan Kami
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layanan Unggulan -->
+  <section class="py-20 px-6 max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="font-display text-3xl font-bold text-ink mb-4">Layanan Unggulan Kami</h2>
+      <div class="w-20 h-1 bg-brass mx-auto mb-6"></div>
+      <p class="text-slate max-w-2xl mx-auto">
+        Pendekatan multidisiplin kami memastikan solusi komprehensif untuk tantangan hukum Anda.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      {
+        layanan.map((item) => (
+          <div 
+            class="group bg-white p-10 border border-line hover:border-brass transition-all duration-500 rounded-lg shadow-sm cursor-pointer"
+            data-layanan-card
+            data-active="false"
+            role="button"
+            tabindex="0"
+          >
+            <div class="mb-8 inline-flex items-center justify-center w-16 h-16 bg-paper group-hover:bg-ink transition-colors duration-300 rounded" data-icon-bg>
+              <span class="material-symbols-outlined text-ink group-hover:text-brass text-3xl" data-layanan-icon>
+                {item.icon}
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-4" data-layanan-title>{item.nama}</h3>
+            <p class="text-slate mb-8 leading-relaxed" data-layanan-description>{item.deskripsi}</p>
+            <a href="/layanan" class="inline-flex items-center text-brass font-bold hover:translate-x-2 transition-transform" data-btn-detail>
+              Selengkapnya <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <script>
+    const cards = document.querySelectorAll<HTMLElement>('[data-layanan-card]');
+
+    const setActiveCard = (card: HTMLElement) => {
+      // Deactivate all
+      cards.forEach((c) => {
+        c.dataset.active = 'false';
+      });
+      // Activate clicked
+      card.dataset.active = 'true';
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        // Jangan toggle jika yang diklik adalah link
+        if ((e.target as HTMLElement).closest('a')) return;
+        setActiveCard(card);
+      });
+      
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if ((e.target as HTMLElement).closest('a')) return;
+          e.preventDefault();
+          setActiveCard(card);
+        }
+      });
+    });
+  </script>
+
+  <style>
+    /* Active State sama seperti di layanan.astro */
+    [data-layanan-card][data-active='true'] {
+      background-color: #0a192f;
+      border-color: #0a192f;
+    }
+    [data-layanan-card][data-active='true'] [data-icon-bg] {
+      background-color: #112240;
+    }
+    [data-layanan-card][data-active='true'] [data-layanan-icon] {
+      color: #c5a059;
+    }
+    [data-layanan-card][data-active='true'] [data-layanan-title] {
+      color: #f7f9fb;
+    }
+    [data-layanan-card][data-active='true'] [data-layanan-description] {
+      color: rgb(247 249 251 / 0.7);
+    }
+  </style>
+
+  <!-- Mengapa Kami -->
+  <section class="bg-ink py-20">
+    <div class="px-6 max-w-6xl mx-auto text-paper">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 flex flex-col justify-center">
+          <h2 class="font-display text-3xl font-bold mb-6">Mengapa Kami?</h2>
+          <p class="text-paper/70 mb-8 leading-relaxed">
+            Integritas adalah landasan praktik kami. Kami tidak hanya memberikan saran hukum,
+            tetapi juga ketenangan pikiran melalui amanah yang teguh.
+          </p>
+          <div class="flex items-center gap-4 text-brass font-bold text-4xl">
+            <span class="font-display">15+</span>
+            <div class="text-xs uppercase tracking-tight text-paper leading-tight opacity-60 font-mono">
+              Tahun<br />Pengalaman
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-8 grid md:grid-cols-2 gap-6">
+          {
+            alasan.map((a) => (
+              <div class="bg-white/5 p-8 border border-white/10 hover:bg-white/10 transition-colors rounded-lg">
+                <span class="material-symbols-outlined text-brass mb-4 text-3xl">{a.icon}</span>
+                <h4 class="font-display text-lg font-bold mb-2">{a.judul}</h4>
+                <p class="text-paper/70 text-sm leading-relaxed">{a.teks}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Indicator -->
+  <section class="bg-paper py-16 px-6 border-b border-line">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {
+        stats.map((s) => (
+          <div>
+            <h4 class="font-display text-3xl font-bold text-brass mb-2">{s.angka}</h4>
+            <p class="font-mono text-xs text-ink/60 uppercase tracking-wide">{s.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Artikel Terbaru -->
+  {
+    artikelTerbaru && artikelTerbaru.length > 0 && (
+      <section class="py-20 px-6 max-w-6xl mx-auto">
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <h2 class="font-display text-3xl font-bold text-ink mb-4">Wawasan Terbaru</h2>
+            <div class="w-16 h-1 bg-brass" />
+          </div>
+          <a href="/artikel" class="hidden md:flex items-center text-ink font-bold hover:text-brass transition-colors">
+            Lihat Semua <span class="material-symbols-outlined ml-2">open_in_new</span>
+          </a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          {artikelTerbaru.map((a) => (
+            <a href={`/artikel/${a.slug}`} class="group block">
+              <time class="font-mono text-xs text-slate mb-2 block">
+                {new Date(a.created_at).toLocaleDateString('id-ID', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </time>
+              <h3 class="font-display text-lg font-bold text-ink group-hover:text-brass transition-colors leading-tight mb-2">
+                {a.judul}
+              </h3>
+              <p class="text-slate text-sm leading-relaxed">{a.ringkasan}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- CTA -->
+  <section class="px-6 max-w-6xl mx-auto pb-20">
+    <div class="bg-ink rounded-xl p-12 md:p-20 text-center text-paper relative overflow-hidden shadow-2xl">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-brass/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+      <div class="relative z-10">
+        <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">Siap Untuk Konsultasi Pertama?</h2>
+        <p class="text-paper/70 max-w-2xl mx-auto mb-10">
+          Langkah awal menuju solusi hukum yang tepat dimulai dengan diskusi terbuka.
+        </p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+          <a
+            href="/kontak"
+            class="bg-brass text-ink px-10 py-4 font-bold rounded-lg hover:opacity-90 transition-all inline-flex items-center justify-center gap-2 shadow-lg"
+          >
+            Hubungi Kami Sekarang <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+          <a
+            href="/tim"
+            class="border border-paper/30 text-paper px-10 py-4 font-bold rounded-lg hover:bg-paper hover:text-ink transition-all"
+          >
+            Lihat Tim Kami
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
